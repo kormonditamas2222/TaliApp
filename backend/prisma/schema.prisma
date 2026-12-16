@@ -11,3 +11,21 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model User {
+  id Int @id @default(autoincrement())
+  username String
+  password String?
+  room Room @relation(fields: [roomId], references: [id])
+  roomId Int
+  startTime DateTime
+  endTime DateTime
+}
+
+model Room {
+  id Int @id @default(autoincrement())
+  name String
+  startDate DateTime
+  endDate DateTime
+  users User[]
+}
